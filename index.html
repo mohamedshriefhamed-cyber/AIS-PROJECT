@@ -1,0 +1,201 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المطبخ التركي | Turkish Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+         
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        h1 {
+            color: #E30A17;  
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+         .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+         .card {
+            background-color: #1E1E1E;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #E30A17;
+        }
+
+         .card-header {
+            padding: 15px;
+            background: linear-gradient(180deg, #2a2a2a 0%, #1E1E1E 100%);
+            border-bottom: 1px solid #333;
+        }
+
+        .tr-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: #E30A17;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .ar-name {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            font-weight: 600;
+        }
+
+         .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background-color: #000;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s;
+        }
+
+         .sound-btn {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: rgba(227, 10, 23, 0.85);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, transform 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .sound-btn:hover {
+            background-color: #ff1f2f;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 60px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇹🇷 المأكولات التركية</h1>
+        <p class="subtitle">قائمة بأشهر 21 أكلة تركية (بالصور والصوت)</p>
+    </header>
+
+    <div class="container" id="menu-container">
+        </div>
+
+    <footer>&copy; 2024 Turkish Cuisine Menu</footer>
+
+    <script>
+         const foods = [
+            { tr: "Adana Kebap", ar: "كباب أضنة" },
+            { tr: "Döner", ar: "دونر" },
+            { tr: "Lahmacun", ar: "لحم بعجين" },
+            { tr: "Baklava", ar: "بقلاوة" },
+            { tr: "İskender Kebap", ar: "إسكندر كباب" },
+            { tr: "Mantı", ar: "مانتي" },
+            { tr: "Dolma", ar: "دولمة (محاشي)" },
+            { tr: "Menemen", ar: "منيمن (شكشوكة)" },
+            { tr: "Börek", ar: "بوريك" },
+            { tr: "Köfte", ar: "كفتة" },
+            { tr: "Pide", ar: "بيدا" },
+            { tr: "Mercimek Çorbası", ar: "شوربة عدس" },
+            { tr: "Künefe", ar: "كنافة" },
+            { tr: "Simit", ar: "سميت" },
+            { tr: "Kumpir", ar: "كومبير" },
+            { tr: "Çiğ Köfte", ar: "تشي كفتة" },
+            { tr: "Sütlaç", ar: "سوتلاش (أرز بحليب)" },
+            { tr: "Gözleme", ar: "جوزليمي" },
+            { tr: "Lokum", ar: "راحة الحلقوم" },
+            { tr: "Karnıyarık", ar: "كارنياريك (باذنجان باللحم)" },  
+            { tr: "Tantuni", ar: "تانتوني (ساندوتش لحم)" }           
+        ];
+
+        const container = document.getElementById('menu-container');
+
+         function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tr-TR';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        foods.forEach(food => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+             const imageUrl = `https://tse2.mm.bing.net/th?q=${encodeURIComponent(food.tr + " Turkish Food dish")}&w=500&h=300&c=7&rs=1`;
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="tr-name">${food.tr}</div>
+                    <div class="ar-name">${food.ar}</div>
+                </div>
+                <div class="image-wrapper">
+                    <img src="${imageUrl}" alt="${food.ar}" class="food-img" onerror="this.src='https://placehold.co/600x400/333/E30A17?text=No+Image'">
+                    <button class="sound-btn" onclick="speak('${food.tr}')">
+                        🔊 استمع
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
